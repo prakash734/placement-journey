@@ -1,0 +1,365 @@
+/* ============================================================
+   GOOGLE AUTH MODAL — Authentic Google Design
+   ============================================================ */
+
+.google-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: overlay-in 0.2s ease;
+}
+
+@keyframes overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.google-modal {
+    background: #fff;
+    border-radius: 28px;
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.22),
+        0 8px 16px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    overflow: hidden;
+    animation: modal-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.88) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Header */
+.google-modal__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 28px 20px;
+    text-align: center;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.google-modal__header svg {
+    margin-bottom: 14px;
+}
+
+.google-modal__title {
+    font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: #202124;
+    margin: 0 0 6px;
+    letter-spacing: 0;
+}
+
+.google-modal__subtitle {
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 0.875rem;
+    color: #5f6368;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Body */
+.google-modal__body {
+    padding: 8px 0;
+    min-height: 120px;
+}
+
+/* Account row */
+.google-account-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Roboto', Arial, sans-serif;
+    transition: background 0.15s ease;
+    text-align: left;
+}
+
+.google-account-row:hover {
+    background: #f1f3f4;
+}
+
+.google-account-row:active {
+    background: #e8eaed;
+}
+
+.google-account-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: white;
+    font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+.google-account-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.google-account-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #202124;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.google-account-email {
+    font-size: 0.8125rem;
+    color: #5f6368;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.google-account-chevron {
+    color: #dadce0;
+    flex-shrink: 0;
+}
+
+/* Divider */
+.google-divider {
+    height: 1px;
+    background: #e8eaed;
+    margin: 4px 0;
+}
+
+/* Add account */
+.google-add-account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Roboto', Arial, sans-serif;
+    transition: background 0.15s ease;
+    text-align: left;
+}
+
+.google-add-account:hover {
+    background: #f1f3f4;
+}
+
+.google-add-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #dadce0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #5f6368;
+    flex-shrink: 0;
+}
+
+/* Signing state */
+.google-signing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 28px 20px;
+    gap: 6px;
+    text-align: center;
+}
+
+.google-signing__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+    transition: box-shadow 0.3s;
+}
+
+.google-signing__avatar--success {
+    box-shadow: 0 0 0 4px #e6f4ea;
+}
+
+.google-signing__name {
+    font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #202124;
+}
+
+.google-signing__email {
+    font-size: 0.8125rem;
+    color: #5f6368;
+}
+
+.google-signing__loader {
+    margin: 14px 0 4px;
+}
+
+.google-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #e8eaed;
+    border-top-color: #4285F4;
+    border-right-color: #34A853;
+    border-bottom-color: #FBBC05;
+    border-radius: 50%;
+    animation: gspin 0.9s linear infinite;
+}
+
+@keyframes gspin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.google-success-checkmark {
+    margin: 12px 0 4px;
+    animation: pop-check 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop-check {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.google-signing__status {
+    font-size: 0.8375rem;
+    color: #5f6368;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* Footer */
+.google-modal__footer {
+    padding: 14px 24px 20px;
+    border-top: 1px solid #e8eaed;
+}
+
+.google-footer-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #5f6368;
+    font-family: 'Roboto', Arial, sans-serif;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.google-footer-info svg {
+    margin-top: 1px;
+    flex-shrink: 0;
+    color: #5f6368;
+}
+
+.google-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #5f6368;
+}
+
+.google-footer-links a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.google-footer-links a:hover {
+    text-decoration: underline;
+}
+
+.google-footer-links span {
+    color: #dadce0;
+}
+
+/* Close button */
+.google-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #5f6368;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.google-close-btn:hover {
+    background: #f1f3f4;
+}
+
+@media (max-width: 440px) {
+    .google-modal {
+        border-radius: 20px;
+    }
+
+    .google-modal__header {
+        padding: 20px 20px 16px;
+    }
+
+    .google-account-row,
+    .google-add-account {
+        padding: 11px 16px;
+    }
+
+    .google-modal__footer {
+        padding: 12px 16px 16px;
+    }
+}
